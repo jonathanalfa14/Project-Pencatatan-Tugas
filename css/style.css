@@ -1,0 +1,393 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px;
+  background-color: #06276e;
+  color: white;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  margin-right: 15px;
+}
+
+.logo-name {
+  font-size: 24px;
+  font-weight: bold;
+  margin-left: 257px;
+}
+
+.menu-icon {
+  display: none; /* Menyembunyikan menu icon secara default */
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.navbar {
+  display: flex;
+  gap: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  color: #ccc;
+}
+
+.container {
+  flex: 1; /* Mengisi ruang antara header dan footer */
+}
+
+h2 {
+  text-align: center;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.status-group {
+  margin-bottom: 15px;
+}
+
+#status {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 100%;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #218838;
+}
+
+ul {
+  list-style: none;
+  margin-top: 20px;
+}
+
+ul li {
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+ul li .task-details {
+  flex-grow: 1;
+}
+
+/* Tambahkan di bagian CSS yang sudah ada */
+.status-select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  appearance: none;
+  background: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'6'%20viewBox%3D'0%200%2010%206'%20fill%3D'none'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M1%201L5%205L9%201'%20stroke%3D'%23999'%20stroke-width%3D'2'/%3E%3C/svg%3E")
+    no-repeat right 10px center;
+  background-color: #fff;
+  background-size: 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+.status-select:focus {
+  border-color: #28a745;
+  outline: none;
+}
+
+.status-group {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.status-checkbox {
+  margin-right: 5px;
+}
+
+ul li button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+ul li button:hover {
+  background-color: #c82333;
+}
+
+ul li input[type="checkbox"] {
+  margin-right: 10px;
+}
+
+.form-table-wrapper {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column; /* Tetap kolom di semua ukuran */
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto; /* tetap ada jika konten melebihi */
+}
+
+#task-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* memastikan kolom terbagi rata */
+  word-wrap: break-word;
+}
+
+#task-form {
+  width: 100%;
+}
+
+/* Atur gaya header dan sel tabel */
+#task-table th,
+#task-table td {
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  word-break: break-word; /* untuk pecah kata */
+}
+/* Warna latar belakang untuk header */
+#task-table th {
+  background-color: #f4f4f4; /* Warna header */
+  font-weight: bold; /* Teks tebal */
+}
+
+#task-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#task-table tr:hover {
+  background-color: #f1f1f1;
+}
+
+.delete-btn {
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  opacity: 0.8;
+}
+
+.table-container {
+  overflow-x: auto; /* Tambahkan scroll horizontal jika konten tabel terlalu besar */
+  margin-bottom: 20px; /* Beri jarak dengan footer */
+}
+
+/* Gaya untuk Footer */
+/* Footer selalu berada di bawah layar */
+footer {
+  background-color: #06276e; /* Warna latar belakang footer */
+  color: white; /* Warna teks */
+  text-align: center; /* Teks rata tengah */
+  padding: 20px 0; /* Jarak atas dan bawah */
+  width: 100%; /* Lebar penuh */
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-icons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.footer-icons a {
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+}
+
+.footer-icons a:hover {
+  color: #ccc;
+}
+
+/* Media Query untuk HP (max-width: 600px) */
+@media (max-width: 600px) {
+  .container {
+    padding: 10px;
+  }
+
+  button {
+    padding: 8px;
+  }
+
+  input[type="text"],
+  input[type="date"] {
+    padding: 8px;
+  }
+
+  .logo-name {
+    font-size: 20px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-icon {
+    display: block; /* Menampilkan menu icon di perangkat seluler */
+  }
+
+  .navbar {
+    display: none; /* Menyembunyikan navbar secara default */
+    flex-direction: column; /* Menyusun navbar secara vertikal */
+    gap: 10px;
+    margin-top: 10px;
+    background-color: #333; /* Warna latar belakang navbar */
+    padding: 10px; /* Padding navbar */
+    position: absolute; /* Membuat navbar menempel di atas */
+    right: 20px;
+    top: 70px; /* Menyesuaikan posisi navbar */
+    border-radius: 5px; /* Sudut navbar */
+  }
+
+  .navbar.active {
+    display: flex; /* Menampilkan navbar ketika diaktifkan */
+  }
+
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    text-align: center; /* Menempatkan teks di tengah */
+  }
+
+  .navbar a:hover {
+    color: #ccc;
+  }
+}
+
+/* Media query untuk responsivitas */
+@media (max-width: 768px) {
+  .logo-name {
+    display: none;
+  }
+
+  .form-table-wrapper {
+    flex-direction: column; /* ✅ Gunakan kolom di HP/tablet */
+  }
+
+  #task-form,
+  #task-table {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  #task-table th,
+  #task-table td {
+    font-size: 12px; /* Kecilkan font */
+    padding: 6px; /* Rapatkan spasi */
+  }
+
+  #task-table {
+    table-layout: auto; /* Biarkan lebar menyesuaikan */
+  }
+
+  .logo-name {
+    display: none;
+  }
+}
+
+/* Media Query untuk Tablet (601px - 1024px) */
+@media (max-width: 1024px) {
+  .logo-name {
+    font-size: 24px;
+    font-weight: bold;
+    margin-left: 131px;
+  }
+
+  .container {
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .logo {
+    width: 45px;
+    height: 45px;
+  }
+
+  .logo-name {
+    font-size: 22px;
+  }
+
+  button {
+    padding: 9px;
+  }
+
+  input[type="text"],
+  input[type="date"] {
+    padding: 9px;
+  }
+}
